@@ -1,111 +1,9 @@
-/* static/css/mobile-first.css */
-
-/* ===================================
- *  Mobile First Refactor Styles
- * =================================== */
-
-:root {
-    --nav-height-mobile: 64px;
-    --header-height-mobile: 56px;
-    --spacing-base: 8px;
-    --touch-target-min: 48px; /* Touch target prioritario */
-}
-
-/* 1. Base Body Adjustment for Bottom Nav */
-body {
-    padding-bottom: var(--nav-height-mobile);
-}
-
-/* 2. Bottom Navigation Bar */
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: var(--nav-height-mobile);
-    background-color: #ffffff;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-    z-index: 1030; /* Justo debajo de los modals de Bootstrap */
-}
-
-.bottom-nav__link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #6c757d; /* Gris secundario */
-    flex-grow: 1;
-    height: 100%;
-    min-width: var(--touch-target-min);
-    min-height: var(--touch-target-min);
-}
-
-.bottom-nav__link i {
-    font-size: 1.5rem; /* ~24px */
-    margin-bottom: 4px;
-}
-
-.bottom-nav__text {
-    font-size: 0.7rem; /* ~11px */
-    font-weight: 500;
-}
-
-.bottom-nav__link.is-active {
-    color: var(--bs-primary, #0d6efd);
-}
-
-/* 3. Hide on Desktop */
-@media (min-width: 992px) {
-    .bottom-nav {
-        display: none;
-    }
-
-    body {
-        padding-bottom: 0;
-    }
-}
-
-/* ===========================
-   Announcement Bar
-   =========================== */
-
-.announcement-bar {
-    background-color: var(--bs-dark, #212529);
-    color: #fff;
-    padding: var(--spacing-base, 8px) 0;
-    font-size: 0.8rem;
-    position: sticky;
-    top: 0;
-    z-index: 1031; /* Por encima del header */
-    transition: transform 0.3s ease-out;
-}
-
-.announcement-bar.is-hidden {
-    transform: translateY(-100%);
-    position: absolute;
-}
-
-.announcement-bar__close {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.5rem;
-    line-height: 1;
-    opacity: 0.7;
-    padding: 0.25rem 0.5rem;
-}
-
-.announcement-bar__close:hover {
-    opacity: 1;
-}
+/**
+ * MOBILE-FIRST COMPONENTS
+ * ========================
+ * Este archivo contiene SOLO componentes específicos de la aplicación
+ * Layout general está en core-layout.css
+ */
 
 /* ===========================
    Trust Signals
@@ -194,24 +92,6 @@ body {
 .review-card__author {
     font-weight: bold;
     text-align: right;
-}
-
-/* ===========================
-   Main Header
-   =========================== */
-.main-header {
-    position: sticky;
-    top: 0;
-    z-index: 1020;
-    background-color: #ffffff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-    height: var(--header-height-mobile);
-    display: flex;
-    align-items: center;
-}
-
-.main-header.sticky-with-announcement {
-    top: 0; /* Ajustado dinámicamente con JS si announcement bar está visible */
 }
 
 /* ===========================
@@ -439,26 +319,6 @@ body {
 }
 
 /* ===========================
-   Product Detail - Sticky Add to Cart (Mobile)
-   =========================== */
-.sticky-add-to-cart {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: #ffffff;
-    padding: 12px 16px;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    z-index: 1020;
-}
-
-@media (min-width: 768px) {
-    .sticky-add-to-cart {
-        display: none;
-    }
-}
-
-/* ===========================
    Cart Page - Cart Item
    =========================== */
 .cart-item__image {
@@ -472,68 +332,4 @@ body {
     width: 120px;
 }
 
-/* ===========================
-   Cart - Sticky Checkout (Mobile)
-   =========================== */
-.sticky-checkout {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: #ffffff;
-    padding: 16px;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
-    z-index: 1020;
-}
-
-@media (min-width: 992px) {
-    .sticky-checkout {
-        display: none;
-    }
-}
-
-/* ===========================
-   Bottom Nav Extras (Complement responsive-mobile-first.css)
-   =========================== */
-.bottom-nav__item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #6c757d;
-    flex-grow: 1;
-    height: 100%;
-    padding: 8px;
-    position: relative;
-    transition: color 0.2s ease;
-}
-
-.bottom-nav__item.active,
-.bottom-nav__item:hover {
-    color: #0d6efd;
-}
-
-.bottom-nav__item span {
-    font-size: 0.7rem;
-    font-weight: 500;
-    margin-top: 4px;
-}
-
-.bottom-nav__icon {
-    font-size: 1.4rem;
-}
-
-.bottom-nav__badge {
-    position: absolute;
-    top: 6px;
-    right: calc(50% - 20px);
-    background-color: #dc3545;
-    color: #ffffff;
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 10px;
-    min-width: 18px;
-    text-align: center;
-}
+/* FIN DE COMPONENTES - Sticky checkout y bottom-nav ahora en core-layout.css */

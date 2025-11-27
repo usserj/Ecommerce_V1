@@ -1,0 +1,382 @@
+/**
+ * CORE LAYOUT - Sistema de diseño unificado
+ * ============================================
+ * Este archivo contiene TODA la estructura de layout responsive
+ * Creado para resolver conflictos de sobreposición y duplicación
+ *
+ * MOBILE-FIRST: Optimizado para Ecuador (80% móvil)
+ * Breakpoints: 320px → 768px (móvil) → 1024px (tablet) → 1440px+ (desktop)
+ */
+
+/* ===================================
+   VARIABLES GLOBALES
+   =================================== */
+:root {
+    /* Layout Heights */
+    --announcement-bar-height: 40px;
+    --main-header-height: 60px;
+    --bottom-nav-height: 64px;
+
+    /* Z-Index Hierarchy (definido centralmente) */
+    --z-modal: 1050;           /* Modales de Bootstrap */
+    --z-announcement: 1040;    /* Announcement bar */
+    --z-header: 1030;          /* Main header */
+    --z-bottom-nav: 1020;      /* Navegación inferior móvil */
+    --z-sticky-ui: 1010;       /* Sticky add-to-cart, checkout */
+    --z-dropdown: 1000;        /* Dropdowns y menús */
+    --z-overlay: 990;          /* Overlays */
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Touch Targets */
+    --touch-target-min: 44px;  /* iOS mínimo */
+
+    /* Colores del sistema */
+    --color-primary: #0d6efd;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-light: #f8f9fa;
+    --color-dark: #212529;
+    --color-border: #dee2e6;
+
+    /* Sombras */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 2px 8px rgba(0,0,0,0.12);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.16);
+}
+
+/* ===================================
+   RESET Y BASE
+   =================================== */
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--color-dark);
+    overflow-x: hidden;
+
+    /* Padding para navegación inferior SOLO EN MÓVIL */
+    padding-bottom: var(--bottom-nav-height);
+}
+
+/* Remover padding en desktop */
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+    }
+}
+
+/* Cuando hay announcement bar, ajustar top del header */
+body.has-announcement {
+    --header-top-offset: var(--announcement-bar-height);
+}
+
+/* ===================================
+   ANNOUNCEMENT BAR
+   =================================== */
+.announcement-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--announcement-bar-height);
+    background-color: var(--color-dark);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    z-index: var(--z-announcement);
+    transition: transform 0.3s ease;
+}
+
+.announcement-bar.is-hidden {
+    transform: translateY(-100%);
+}
+
+.announcement-bar p {
+    margin: 0;
+    padding: 0 var(--spacing-xl);
+}
+
+.announcement-bar .btn-close {
+    position: absolute;
+    right: var(--spacing-md);
+    top: 50%;
+    transform: translateY(-50%);
+    filter: invert(1);
+    opacity: 0.8;
+}
+
+.announcement-bar .btn-close:hover {
+    opacity: 1;
+}
+
+/* ===================================
+   MAIN HEADER
+   =================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--main-header-height);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    z-index: var(--z-header);
+    transition: top 0.3s ease;
+}
+
+/* Cuando hay announcement bar visible */
+body.has-announcement .main-header {
+    top: var(--announcement-bar-height);
+}
+
+.main-header .container-fluid {
+    height: 100%;
+    padding: 0 var(--spacing-md);
+}
+
+/* Header links */
+.main-header .nav-link {
+    color: var(--color-dark);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.main-header .nav-link:hover {
+    color: var(--color-primary);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+/* ===================================
+   MAIN CONTENT SPACING
+   =================================== */
+main {
+    /* Espacio para header + announcement bar */
+    margin-top: calc(var(--main-header-height) + var(--announcement-bar-height, 0px));
+    min-height: calc(100vh - var(--main-header-height) - var(--bottom-nav-height));
+}
+
+/* En desktop, sin bottom nav */
+@media (min-width: 768px) {
+    main {
+        min-height: calc(100vh - var(--main-header-height));
+    }
+}
+
+/* ===================================
+   BOTTOM NAVIGATION (MÓVIL ONLY)
+   =================================== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--bottom-nav-height);
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    z-index: var(--z-bottom-nav);
+}
+
+.bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--color-secondary);
+    flex: 1;
+    height: 100%;
+    padding: var(--spacing-sm);
+    position: relative;
+    transition: color 0.2s ease;
+    min-width: var(--touch-target-min);
+}
+
+.bottom-nav__item.active,
+.bottom-nav__item:hover {
+    color: var(--color-primary);
+}
+
+.bottom-nav__item span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.bottom-nav__icon {
+    font-size: 1.4rem;
+}
+
+.bottom-nav__badge {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 18px);
+    background-color: var(--color-danger);
+    color: #ffffff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+}
+
+/* Ocultar en desktop */
+@media (min-width: 768px) {
+    .bottom-nav {
+        display: none;
+    }
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer {
+    background-color: var(--color-light);
+    padding-top: var(--spacing-xl);
+    padding-bottom: calc(var(--spacing-xl) + var(--bottom-nav-height));
+    margin-top: var(--spacing-xl);
+}
+
+@media (min-width: 768px) {
+    .footer {
+        padding-bottom: var(--spacing-xl);
+    }
+}
+
+/* ===================================
+   STICKY UI COMPONENTS
+   =================================== */
+
+/* Sticky Add to Cart (Product Detail - Mobile) */
+.sticky-add-to-cart {
+    position: fixed;
+    bottom: var(--bottom-nav-height);
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    padding: var(--spacing-md);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: var(--z-sticky-ui);
+}
+
+@media (min-width: 768px) {
+    .sticky-add-to-cart {
+        display: none;
+    }
+}
+
+/* Sticky Checkout (Cart Page - Mobile) */
+.sticky-checkout {
+    position: fixed;
+    bottom: var(--bottom-nav-height);
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    padding: var(--spacing-md);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.1);
+    z-index: var(--z-sticky-ui);
+}
+
+@media (min-width: 768px) {
+    .sticky-checkout {
+        position: static;
+        box-shadow: none;
+        padding: 0;
+    }
+}
+
+/* ===================================
+   UTILITY CLASSES
+   =================================== */
+.container-safe {
+    padding-left: var(--spacing-md);
+    padding-right: var(--spacing-md);
+}
+
+.touch-target {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+}
+
+/* ===================================
+   RESPONSIVE BREAKPOINTS
+   =================================== */
+
+/* Tablet: 768px - 1024px */
+@media (min-width: 768px) and (max-width: 1023px) {
+    :root {
+        --main-header-height: 70px;
+    }
+
+    .main-header .container-fluid {
+        padding: 0 var(--spacing-lg);
+    }
+}
+
+/* Desktop: 1024px+ */
+@media (min-width: 1024px) {
+    :root {
+        --main-header-height: 80px;
+    }
+
+    .main-header .container-fluid {
+        max-width: 1320px;
+        margin: 0 auto;
+    }
+}
+
+/* Large Desktop: 1440px+ */
+@media (min-width: 1440px) {
+    .main-header .container-fluid {
+        max-width: 1440px;
+    }
+}
+
+/* ===================================
+   DEBUG MODE (Solo desarrollo)
+   =================================== */
+body.debug-mode * {
+    outline: 1px solid rgba(255, 0, 0, 0.2);
+}
+
+body.debug-mode .announcement-bar {
+    outline: 2px solid red;
+}
+
+body.debug-mode .main-header {
+    outline: 2px solid blue;
+}
+
+body.debug-mode .bottom-nav {
+    outline: 2px solid green;
+}
