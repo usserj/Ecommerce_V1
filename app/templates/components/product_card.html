@@ -1,0 +1,37 @@
+<a href="{{ url_for('shop.product_detail', ruta=producto.ruta) }}" class="product-card text-decoration-none">
+    <div class="product-card__image-container">
+        <img src="{{ url_for('static', filename=producto.portada or 'img/default-product.jpg') }}" 
+             alt="{{ producto.titulo }}" 
+             class="product-card__image" 
+             loading="lazy">
+        
+        {% if producto.is_on_offer() and producto.get_discount_percentage() > 0 %}
+            <div class="product-card__discount-badge">-{{ producto.get_discount_percentage() }}%</div>
+        {% endif %}
+        
+        <button class="product-card__wishlist-btn" aria-label="Añadir a la lista de deseos" data-product-id="{{ producto.id }}">
+            <i class="bi bi-heart"></i>
+        </button>
+    </div>
+    <div class="product-card__body">
+        <h3 class="product-card__title">{{ producto.titulo }}</h3>
+        
+        {% set rating = producto.get_average_rating() %}
+        {% if rating > 0 %}
+            <div class="product-card__rating">
+                <i class="bi bi-star-fill text-warning"></i>
+                <span>{{ "%.1f"|format(rating) }}</span>
+                <span class="ms-1">({{ producto.get_comments_count() }})</span>
+            </div>
+        {% endif %}
+
+        <div class="product-card__price">
+            {% if producto.is_on_offer() %}
+                <span>${{ "%.2f"|format(producto.get_price()) }}</span>
+                <span class="old-price">${{ "%.2f"|format(producto.precio) }}</span>
+            {% else %}
+                <span>${{ "%.2f"|format(producto.precio) }}</span>
+            {% endif %}
+        </div>
+    </div>
+</a>

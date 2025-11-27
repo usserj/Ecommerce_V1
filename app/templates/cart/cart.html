@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Carrito de Compras - Tienda Virtual{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <h1 class="h2 mb-4">Carrito de Compras</h1>
+    
+    {% if products %}
+    <div class="row g-4">
+        <!-- Cart Items -->
+        <div class="col-lg-8">
+            <div class="d-flex flex-column gap-3">
+                {% for item in products %}
+                <div class="card cart-item" data-product-id="{{ item.producto.id }}">
+                    <div class="card-body">
+                        <div class="d-flex gap-3">
+                            <img src="{{ url_for('static', filename=item.producto.portada or 'img/default-product.jpg') }}" alt="{{ item.producto.titulo }}" class="cart-item__image">
+                            <div class="flex-grow-1">
+                                <h5 class="mb-1 h6">{{ item.producto.titulo }}</h5>
+                                <p class="text-muted small mb-2">Talla: M, Color: Negro</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="input-group input-group-sm cart-item__quantity">
+                                        <button class="btn btn-outline-secondary" type="button">-</button>
+                                        <input type="text" class="form-control text-center" value="{{ item.cantidad }}" readonly>
+                                        <button class="btn btn-outline-secondary" type="button">+</button>
+                                    </div>
+                                    <p class="mb-0 fw-bold">${{ "%.2f"|format(item.total) }}</p>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-icon text-danger remove-from-cart" data-product-id="{{ item.producto.id }}">
+                                <i class="bi bi-trash fs-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Order Summary (Desktop) -->
+        <div class="col-lg-4 d-none d-lg-block">
+            <div class="card sticky-top" style="top: 100px;">
+                <div class="card-body">
+                    <h5 class="card-title mb-4">Resumen del Pedido</h5>
+                    <div class="d-flex justify-content-between">
+                        <span>Subtotal</span>
+                        <span>${{ "%.2f"|format(subtotal) }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between text-muted">
+                        <span>Envío</span>
+                        <span>${{ "%.2f"|format(shipping) }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Total</span>
+                        <span>${{ "%.2f"|format(total) }}</span>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <a href="{{ url_for('checkout.index') }}" class="btn btn-dark btn-lg">Proceder al Pago</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-cart-x" style="font-size: 4rem;"></i>
+        <h3 class="mt-3">Tu carrito está vacío</h3>
+        <p class="text-muted">Agrega productos para comenzar a comprar.</p>
+        <a href="{{ url_for('shop.index') }}" class="btn btn-dark mt-2">Ir a la Tienda</a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Sticky Checkout (Mobile Only) -->
+{% if products %}
+<div class="sticky-checkout d-lg-none">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <span class="text-muted">Total:</span>
+            <strong class="fs-5 ms-2">${{ "%.2f"|format(total) }}</strong>
+        </div>
+        <a href="{{ url_for('checkout.index') }}" class="btn btn-dark">Proceder al Pago</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

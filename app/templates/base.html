@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block meta_description %}Tienda Virtual - Los mejores productos al mejor precio{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}tienda, ecommerce, productos, ofertas{% endblock %}">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{% block title %}Tienda Virtual{% endblock %}</title>
+
+    <!-- Google Fonts (Optional, for a more SHEIN-like feel) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile-first.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% if request.endpoint not in ['auth.login', 'auth.register'] %}has-bottom-nav{% endif %}"
+      {% if current_user.is_authenticated %}data-user-logged-in="true"{% endif %}>
+
+    {% if request.endpoint not in ['auth.login', 'auth.register'] %}
+        {% include 'components/announcement_bar.html' %}
+    {% endif %}
+
+    <!-- Main Header -->
+    <header class="main-header {% if request.endpoint not in ['auth.login', 'auth.register'] %}sticky-with-announcement{% endif %}">
+        <div class="container-fluid h-100">
+            <div class="d-flex justify-content-between align-items-center h-100">
+                <!-- Mobile Header (Visible < 768px) -->
+                <div class="d-md-none d-flex justify-content-between align-items-center w-100">
+                    <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                        <img src="/static/logo.svg" alt="Logo" height="28">
+                    </a>
+                    <div class="d-flex align-items-center gap-3">
+                        <a href="#" class="nav-link" aria-label="Buscar" data-bs-toggle="modal" data-bs-target="#searchModal">
+                            <i class="bi bi-search fs-4"></i>
+                        </a>
+                        <a class="nav-link position-relative" href="{{ url_for('cart.index') }}" aria-label="Carrito">
+                            <i class="bi bi-cart fs-4"></i>
+                            <span class="bottom-nav__badge d-none" id="cart-badge-mobile">0</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Desktop Header (Visible >= 768px) -->
+                <div class="d-none d-md-flex justify-content-between align-items-center w-100">
+                    <a class="navbar-brand" href="{{ url_for('main.index') }}">
+                        <img src="/static/logo.svg" alt="Logo" height="30">
+                    </a>
+                    <nav class="navbar navbar-expand-md">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('main.index') }}">Inicio</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('shop.index') }}">Categorías</a></li>
+                            <li class="nav-item"><a class="nav-link" href="{{ url_for('shop.ofertas') }}">Ofertas</a></li>
+                            <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+                        </ul>
+                    </nav>
+                    <ul class="navbar-nav flex-row align-items-center gap-3">
+                        <li><a href="#" class="nav-link" aria-label="Buscar" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="bi bi-search fs-5"></i></a></li>
+                        {% if current_user.is_authenticated %}
+                            <li><a class="nav-link" href="{{ url_for('profile.dashboard') }}" aria-label="Mi Cuenta"><i class="bi bi-person fs-5"></i></a></li>
+                        {% else %}
+                            <li><a class="nav-link" href="{{ url_for('auth.login') }}" aria-label="Iniciar Sesión"><i class="bi bi-person fs-5"></i></a></li>
+                        {% endif %}
+                        <li>
+                            <a class="nav-link position-relative" href="{{ url_for('cart.index') }}" aria-label="Carrito">
+                                <i class="bi bi-cart fs-5"></i>
+                                <span class="bottom-nav__badge d-none" id="cart-badge-desktop">0</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-light pt-5 pb-4 border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Tienda Virtual</h5>
+                    <p class="text-muted">Tu tienda online de confianza.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5 class="mb-3">Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Sobre Nosotros</a></li>
+                        <li><a href="#" class="text-muted">Contacto</a></li>
+                        <li><a href="{{ url_for('shop.index') }}" class="text-muted">Tienda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5 class="mb-3">Políticas</h5>
+                     <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted">Términos y Condiciones</a></li>
+                        <li><a href="#" class="text-muted">Política de Privacidad</a></li>
+                        <li><a href="#" class="text-muted">Política de Envíos</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h5 class="mb-3">Suscríbete</h5>
+                    <p class="text-muted">Recibe ofertas y novedades en tu correo.</p>
+                    <form action="#" class="d-flex">
+                        <input type="email" class="form-control" placeholder="tu@email.com">
+                        <button type="submit" class="btn btn-dark ms-2">Suscribir</button>
+                    </form>
+                </div>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between align-items-center">
+                <p class="text-muted mb-0">&copy; 2025 Tienda Virtual. Todos los derechos reservados.</p>
+                <div>
+                    <a href="#" class="text-muted me-3"><i class="bi bi-facebook fs-5"></i></a>
+                    <a href="#" class="text-muted me-3"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="#" class="text-muted"><i class="bi bi-tiktok fs-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    {% if request.endpoint not in ['auth.login', 'auth.register'] %}
+        {% include 'components/bottom_nav.html' %}
+    {% endif %}
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Buscar</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form action="{{ url_for('shop.search') }}" method="get" class="d-flex">
+                <input type="search" name="q" class="form-control me-2" placeholder="Buscar productos..." required>
+                <button type="submit" class="btn btn-dark">Buscar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/mobile-nav.js') }}" defer></script>
+
+    {% if not request.path.startswith('/admin') %}
+    <script>
+        window.CHATBOT_CONFIG = {
+            apiUrl: '{{ url_for("ai.chat") }}',
+            userName: {% if current_user.is_authenticated %}'{{ current_user.nombre }}'{% else %}null{% endif %},
+            userId: {% if current_user.is_authenticated %}{{ current_user.id }}{% else %}null{% endif %},
+            cartCount: {{ cart_count if cart_count is defined else 0 }},
+            storeName: 'Tienda Virtual'
+        };
+    </script>
+    <script src="{{ url_for('static', filename='js/ai-chatbot.js') }}" defer></script>
+    {% endif %}
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

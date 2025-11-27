@@ -1,0 +1,31 @@
+<div class="container my-5">
+    <h2 class="text-center mb-4">Lo que dicen nuestros clientes</h2>
+    
+    {% if shop_stats and shop_stats.total_reviews > 0 %}
+    <div class="text-center mb-4">
+        <div>
+            <i class="bi bi-star-fill text-warning"></i>
+            <strong class="mx-1">{{ "%.1f"|format(shop_stats.average_rating) }} de 5</strong>
+        </div>
+        <p class="text-muted small">basado en {{ shop_stats.total_reviews }} reseñas</p>
+    </div>
+    {% endif %}
+
+    {% if reviews %}
+    <div class="swiper reviews-swiper">
+        <div class="swiper-wrapper">
+            {% for review in reviews %}
+            <div class="swiper-slide">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <p class="card-text">"{{ review.text }}"</p>
+                        <footer class="blockquote-footer mt-2">{{ review.author_name }}</footer>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="swiper-pagination mt-4"></div>
+    </div>
+    {% endif %}
+</div>

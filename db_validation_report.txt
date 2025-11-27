@@ -1,0 +1,18 @@
+================================================================================
+REPORTE DE VALIDACIÓN DE BASE DE DATOS
+================================================================================
+
+RESUMEN:
+  - Tablas faltantes: 0
+  - Columnas faltantes: 0
+  - Columnas extra: 0
+  - Diferencias de tipo: 2
+
+
+DIFERENCIAS DE TIPO:
+  - productos.multimedia: json vs longtext
+  - productos.detalles: json vs longtext
+
+
+SCRIPT DE MIGRACIÓN:
+================================================================================

@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Tienda Virtual{% endblock %}
+
+{% block content %}
+<div class="homepage">
+
+    <!-- Hero Carousel -->
+    {% if slides %}
+    <section class="mb-4">
+        <div class="swiper hero-carousel" id="hero-swiper">
+            <div class="swiper-wrapper">
+                {% for slide in slides %}
+                <div class="swiper-slide">
+                    <img src="{{ url_for('static', filename=slide.imgFondo) }}" class="d-block w-100" alt="{{ slide.nombre }}" fetchpriority="high">
+                </div>
+                {% endfor %}
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Categorías Rápidas -->
+    {% if categorias %}
+    <section class="container-fluid my-4">
+        <div class="categories-scroll-container">
+            {% for cat in categorias[:8] %}
+            <a href="{{ url_for('shop.index', ruta=cat.ruta) }}" class="category-item text-decoration-none">
+                <div class="category-item__circle">
+                    {% if cat.imagen %}
+                    <img src="{{ url_for('static', filename=cat.imagen) }}" alt="{{ cat.categoria }}" loading="lazy">
+                    {% else %}
+                    <i class="bi bi-tag-fill fs-1"></i>
+                    {% endif %}
+                </div>
+                <span class="category-item__label">{{ cat.categoria }}</span>
+            </a>
+            {% endfor %}
+            <a href="{{ url_for('shop.index') }}" class="category-item text-decoration-none">
+                <div class="category-item__circle">
+                    <i class="bi bi-arrow-right-circle fs-1"></i>
+                </div>
+                <span class="category-item__label">Ver Todas</span>
+            </a>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Trust Signals -->
+    {% include 'components/trust_signals.html' %}
+
+    <!-- Helper macro for product sections -->
+    {% macro render_product_section(title, products, url, swiper_id) %}
+        {% if products %}
+        <section class="container my-5">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h3 mb-0">{{ title }}</h2>
+                <a href="{{ url }}" class="btn btn-sm btn-outline-dark">Ver Todo</a>
+            </div>
+            
+            <!-- Mobile: Swiper Carousel -->
+            <div class="d-md-none">
+                <div class="swiper product-carousel" id="{{ swiper_id }}">
+                    <div class="swiper-wrapper">
+                        {% for producto in products %}
+                        <div class="swiper-slide">
+                            {% include 'components/product_card.html' %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop: Bootstrap Grid -->
+            <div class="d-none d-md-grid shop-grid">
+                {% for producto in products[:5] %} {# Limit to 5 on desktop grid for a clean row #}
+                    {% include 'components/product_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+    {% endmacro %}
+
+    <!-- Productos en Oferta -->
+    {{ render_product_section('🔥 Ofertas del Día', productos_oferta, url_for('shop.ofertas'), 'ofertas-swiper') }}
+
+    <!-- Productos Destacados -->
+    {{ render_product_section('⭐ Lo Más Vendido', productos_destacados, url_for('shop.index'), 'destacados-swiper') }}
+    
+    <!-- Social Proof -->
+    {% include 'components/social_proof.html' %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const isDesktop = window.innerWidth >= 768;
+
+    // Hero Swiper (always active)
+    new Swiper('#hero-swiper', {
+        loop: true,
+        autoplay: isDesktop ? { delay: 7000, disableOnInteraction: false } : false,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+    });
+
+    // Product Carousels (only on mobile)
+    if (!isDesktop) {
+        const productSwiperOptions = {
+            slidesPerView: 2.2,
+            spaceBetween: 16,
+            slidesOffsetAfter: 16,
+            slidesOffsetBefore: 16,
+            freeMode: true,
+        };
+        
+        new Swiper('#ofertas-swiper', productSwiperOptions);
+        new Swiper('#destacados-swiper', productSwiperOptions);
+    }
+    
+    // Reviews Swiper (always active)
+    new Swiper('.reviews-swiper', {
+        slidesPerView: 1.2,
+        spaceBetween: 16,
+        freeMode: true,
+        slidesOffsetAfter: 16,
+        slidesOffsetBefore: 16,
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+        },
+        breakpoints: {
+            768: {
+                slidesPerView: 2,
+                spaceBetween: 24,
+            },
+            1200: {
+                slidesPerView: 3,
+                spaceBetween: 24,
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

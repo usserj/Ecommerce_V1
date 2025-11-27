@@ -1,0 +1,13 @@
+{% if productos.items %}
+<div class="row">
+    {% for producto in productos.items %}
+    <div class="col-6 col-sm-6 col-md-4 mb-4">
+        {% include 'components/product_card.html' %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info text-center">
+    <i class="fas fa-info-circle"></i> No se encontraron productos que coincidan con su búsqueda.
+</div>
+{% endif %}

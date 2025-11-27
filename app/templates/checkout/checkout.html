@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - Tienda Virtual{% endblock %}
+
+{% block main_class %}container-fluid my-4 checkout-page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/checkout.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="checkout-grid">
+    <!-- Main Content -->
+    <div class="checkout-main">
+        <h1 class="checkout-title">Finalizar Compra</h1>
+
+        <div class="accordion" id="checkout-accordion">
+            <!-- Step 1: Information -->
+            <div class="accordion-step is-active" id="step-information">
+                <div class="accordion-header">
+                    <h2><span class="step-number">1</span> Información de Contacto y Envío</h2>
+                </div>
+                <div class="accordion-content">
+                    <form id="address-form">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" name="email" value="{{ current_user.email if current_user.is_authenticated else '' }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="nombre" class="form-label">Nombre de quien recibe</label>
+                                <input type="text" class="form-control" id="nombre" name="nombre" value="{{ current_user.nombre if current_user.is_authenticated else '' }}" required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                             <label class="form-label mb-0">Dirección de Entrega</label>
+                             <button type="button" id="recenter-map-btn" class="btn btn-sm btn-outline-primary">
+                                <i class="fas fa-location-arrow me-1"></i> Usar mi ubicación actual
+                             </button>
+                        </div>
+                        <div class="map-wrapper">
+                                <div id="map-container" style="height: 350px; background-color: #e9e9e9;"></div>
+                                <div class="map-center-marker"></div>
+                             </div>
+                             <div id="address-display" class="form-control mt-2" style="height: auto; background-color: #f8f9fa;">
+                                <small class="text-muted">Mueve el mapa para seleccionar tu ubicación exacta.</small>
+                             </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Teléfono de Contacto</label>
+                            <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                        </div>
+
+                        <!-- Hidden fields for map data -->
+                        <input type="hidden" id="latitude" name="latitude">
+                        <input type="hidden" id="longitude" name="longitude">
+                        <input type="hidden" id="formatted_address" name="formatted_address">
+
+                        <div class="mt-4">
+                            <button type="button" id="confirm-address-btn" class="btn btn-primary w-100">Confirmar Dirección y Continuar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Step 2: Shipping -->
+            <div class="accordion-step is-disabled" id="step-shipping">
+                <div class="accordion-header">
+                    <h2><span class="step-number">2</span> Método de Envío</h2>
+                </div>
+                <div class="accordion-content">
+                    <p class="text-muted">Completa tu dirección para ver las opciones de envío.</p>
+                    <!-- Las opciones de envío se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Step 3: Payment -->
+            <div class="accordion-step is-disabled" id="step-payment">
+                <div class="accordion-header">
+                    <h2><span class="step-number">3</span> Pago</h2>
+                </div>
+                <div class="accordion-content">
+                    <p class="text-muted">Elige tu método de envío para continuar con el pago.</p>
+                    <!-- Los métodos de pago se cargarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <aside class="checkout-summary">
+        <h4>Resumen del Pedido</h4>
+        <div id="summary-items">
+            {% if cart_items %}
+                {% for item in cart_items %}
+                <div class="summary-item">
+                    <div class="summary-item-image">
+                        <img src="{{ url_for('static', filename=item.producto.portada) }}" alt="{{ item.producto.titulo }}">
+                        <span class="summary-item-quantity">{{ item.cantidad }}</span>
+                    </div>
+                    <div class="summary-item-details">
+                        <span class="summary-item-title">{{ item.producto.titulo }}</span>
+                    </div>
+                    <span class="summary-item-price">${{ "%.2f"|format(item.producto.get_price() * item.cantidad) }}</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>Tu carrito está vacío.</p>
+            {% endif %}
+        </div>
+        <div class="summary-totals">
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">${{ "%.2f"|format(cart_summary.get('subtotal', 0)) }}</span>
+            </div>
+            <div class="summary-line">
+                <span>Envío</span>
+                <span id="summary-shipping">--</span>
+            </div>
+            <div class="summary-line fw-bold">
+                <span>Total</span>
+                <span id="summary-total">${{ "%.2f"|format(cart_summary.get('subtotal', 0)) }}</span>
+            </div>
+        </div>
+    </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.CSRF_TOKEN = "{{ checkout_csrf_token }}";
+</script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{ app_config['GOOGLE_MAPS_API_KEY'] }}&libraries=places" defer></script>
+<script src="{{ url_for('static', filename='js/checkout.js') }}" defer></script>
+{% endblock %}

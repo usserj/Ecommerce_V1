@@ -1,0 +1,20 @@
+<form id="shipping-form">
+    {% for option in shipping_options %}
+    <div class="shipping-option">
+        <input type="radio" id="shipping-{{ option.id }}" name="shipping_method" value="{{ option.id }}" data-cost="{{ option.cost }}" required {% if loop.first %}checked{% endif %}>
+        <label for="shipping-{{ option.id }}" class="d-flex justify-content-between align-items-center w-100">
+            <div>
+                <span class="option-name d-block">{{ option.name }}</span>
+                <small class="option-details text-muted">{{ option.details }}</small>
+            </div>
+            <span class="option-cost fw-bold">${{ "%.2f"|format(option.cost) }}</span>
+        </label>
+    </div>
+    {% else %}
+    <p class="text-danger">No hay métodos de envío disponibles para tu dirección.</p>
+    {% endfor %}
+
+    <div class="mt-4">
+        <button type="submit" id="continue-to-payment-btn" class="btn btn-primary w-100">Continuar con el Pago</button>
+    </div>
+</form>

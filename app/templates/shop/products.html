@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{% if categoria_actual %}{{ categoria_actual.categoria }}{% else %}Productos{% endif %} - Tienda Virtual{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+
+        <!-- Sidebar (Desktop Only) -->
+        <div class="col-md-3 d-none d-md-block">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-filter"></i> Filtros</h5>
+                </div>
+                <div class="card-body">
+                    {% include 'shop/_sidebar_filters.html' %} {# Assuming filters are extracted to a partial #}
+                </div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="col-md-9">
+            <!-- Mobile Header -->
+            <div class="d-flex d-md-none justify-content-between align-items-center mb-3">
+                <a href="{{ url_for('main.index') }}" class="text-dark"><i class="bi bi-arrow-left fs-4"></i></a>
+                <h1 class="h5 mb-0">{% if categoria_actual %}{{ categoria_actual.categoria }}{% else %}Productos{% endif %}</h1>
+                <button class="btn btn-outline-dark" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterOffcanvas" aria-controls="filterOffcanvas">
+                    <i class="bi bi-filter-right"></i> Filtrar
+                </button>
+            </div>
+
+            <!-- Desktop Header -->
+            <div class="d-none d-md-flex justify-content-between align-items-center mb-4">
+                <h2 class="h3">{% if categoria_actual %}{{ categoria_actual.categoria }}{% else %}Todos los Productos{% endif %}</h2>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="text-muted small">{{ productos.total }} productos</span>
+                    <select class="form-select form-select-sm" style="width: 200px;" id="sortSelect">
+                        <option value="reciente" {% if sort_by == 'reciente' %}selected{% endif %}>Más recientes</option>
+                        <option value="vendidos" {% if sort_by == 'vendidos' %}selected{% endif %}>Más vendidos</option>
+                        <option value="precio_asc" {% if sort_by == 'precio_asc' %}selected{% endif %}>Precio: Bajo a Alto</option>
+                        <option value="precio_desc" {% if sort_by == 'precio_desc' %}selected{% endif %}>Precio: Alto a Bajo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="product-grid-container" class="shop-grid">
+                {% for producto in productos.items %}
+                    {% include 'components/product_card.html' %}
+                {% endfor %}
+            </div>
+
+            <div id="pagination-container" class="mt-4 d-flex justify-content-center">
+                {% if productos.pages > 1 %}
+                    {% include 'shop/_pagination.html' %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter Offcanvas (Mobile Only) -->
+<div class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="filterOffcanvas" aria-labelledby="filterOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title" id="filterOffcanvasLabel"><i class="bi bi-filter"></i> Filtros</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    {% include 'shop/_sidebar_filters.html' %}
+  </div>
+</div>
+
+{% endblock %}

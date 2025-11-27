@@ -1,0 +1,29 @@
+{% if productos and productos.pages > 1 %}
+<nav aria-label="Paginación de productos">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if not productos.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('shop.index', page=productos.prev_num, sort=sort_by, q=request.args.get('q'), **request.view_args) }}" data-page="{{ productos.prev_num }}">
+                &laquo;
+            </a>
+        </li>
+
+        {% for page_num in productos.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+            {% if page_num %}
+                <li class="page-item {% if page_num == productos.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('shop.index', page=page_num, sort=sort_by, q=request.args.get('q'), **request.view_args) }}" data-page="{{ page_num }}">
+                        {{ page_num }}
+                    </a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">...</span></li>
+            {% endif %}
+        {% endfor %}
+
+        <li class="page-item {% if not productos.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('shop.index', page=productos.next_num, sort=sort_by, q=request.args.get('q'), **request.view_args) }}" data-page="{{ productos.next_num }}">
+                &raquo;
+            </a>
+        </li>
+    </ul>
+</nav>
+{% endif %}

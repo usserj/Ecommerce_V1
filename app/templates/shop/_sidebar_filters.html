@@ -1,0 +1,17 @@
+<h6>Categorías</h6>
+<ul class="list-unstyled">
+    <li class="mb-2">
+        <a href="{{ url_for('shop.index') }}" class="text-decoration-none {% if not categoria_actual %}fw-bold{% endif %}">
+            Todas las categorías
+        </a>
+    </li>
+    {% for cat in categorias %}
+    <li class="mb-2">
+        <a href="{{ url_for('shop.index', ruta=cat.ruta) }}"
+           class="text-decoration-none {% if categoria_actual and cat.id == categoria_actual.id %}fw-bold text-primary{% endif %}">
+            {{ cat.categoria }} ({{ cat.get_products_count() }})
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+{# Future filters like price, size, etc. can be added here #}

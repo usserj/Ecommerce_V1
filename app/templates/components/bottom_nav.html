@@ -1,0 +1,29 @@
+<nav class="bottom-nav d-md-none">
+    {% set active_page = request.endpoint %}
+    
+    <a href="{{ url_for('main.index') }}" class="bottom-nav__item {% if active_page and active_page == 'main.index' %}active{% endif %}">
+        <i class="bottom-nav__icon bi {% if active_page and active_page == 'main.index' %}bi-house-fill{% else %}bi-house{% endif %}"></i>
+        <span>Home</span>
+    </a>
+    
+    <a href="{{ url_for('shop.index') }}" class="bottom-nav__item {% if active_page and active_page.startswith('shop') %}active{% endif %}">
+        <i class="bottom-nav__icon bi {% if active_page and active_page.startswith('shop') %}bi-grid-fill{% else %}bi-grid{% endif %}"></i>
+        <span>Categorías</span>
+    </a>
+    
+    <a href="#" class="bottom-nav__item" data-bs-toggle="modal" data-bs-target="#searchModal">
+        <i class="bottom-nav__icon bi bi-search"></i>
+        <span>Buscar</span>
+    </a>
+    
+    <a href="{{ url_for('cart.index') }}" class="bottom-nav__item {% if active_page and active_page.startswith('cart') %}active{% endif %}">
+        <i class="bottom-nav__icon bi {% if active_page and active_page.startswith('cart') %}bi-cart-fill{% else %}bi-cart{% endif %}"></i>
+        <span>Carrito</span>
+        <span class="bottom-nav__badge d-none" id="cart-badge-bottom">0</span>
+    </a>
+
+    <a href="{{ url_for('profile.dashboard') }}" class="bottom-nav__item {% if active_page and active_page.startswith('profile') %}active{% endif %}">
+        <i class="bottom-nav__icon bi {% if active_page and active_page.startswith('profile') %}bi-person-fill{% else %}bi-person{% endif %}"></i>
+        <span>Mi Cuenta</span>
+    </a>
+</nav>

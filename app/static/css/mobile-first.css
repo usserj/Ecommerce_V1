@@ -1,0 +1,197 @@
+/* static/css/mobile-first.css */
+
+/* ===================================
+ *  Mobile First Refactor Styles
+ * =================================== */
+
+:root {
+    --nav-height-mobile: 64px;
+    --header-height-mobile: 56px;
+    --spacing-base: 8px;
+    --touch-target-min: 48px; /* Touch target prioritario */
+}
+
+/* 1. Base Body Adjustment for Bottom Nav */
+body {
+    padding-bottom: var(--nav-height-mobile);
+}
+
+/* 2. Bottom Navigation Bar */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-height-mobile);
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
+    z-index: 1030; /* Justo debajo de los modals de Bootstrap */
+}
+
+.bottom-nav__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #6c757d; /* Gris secundario */
+    flex-grow: 1;
+    height: 100%;
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+}
+
+.bottom-nav__link i {
+    font-size: 1.5rem; /* ~24px */
+    margin-bottom: 4px;
+}
+
+.bottom-nav__text {
+    font-size: 0.7rem; /* ~11px */
+    font-weight: 500;
+}
+
+.bottom-nav__link.is-active {
+    color: var(--bs-primary, #0d6efd);
+}
+
+/* 3. Hide on Desktop */
+@media (min-width: 992px) {
+    .bottom-nav {
+        display: none;
+    }
+
+    body {
+        padding-bottom: 0;
+    }
+}
+
+/* ===========================
+   Announcement Bar
+   =========================== */
+
+.announcement-bar {
+    background-color: var(--bs-dark, #212529);
+    color: #fff;
+    padding: var(--spacing-base, 8px) 0;
+    font-size: 0.8rem;
+    position: sticky;
+    top: 0;
+    z-index: 1031; /* Por encima del header */
+    transition: transform 0.3s ease-out;
+}
+
+.announcement-bar.is-hidden {
+    transform: translateY(-100%);
+    position: absolute;
+}
+
+.announcement-bar__close {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.5rem;
+    line-height: 1;
+    opacity: 0.7;
+    padding: 0.25rem 0.5rem;
+}
+
+.announcement-bar__close:hover {
+    opacity: 1;
+}
+
+/* ===========================
+   Trust Signals
+   =========================== */
+.trust-signals {
+    padding: 16px 0;
+    background-color: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.trust-signals__container {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+    padding: 0 16px;
+    margin: 0 -16px;
+}
+
+.trust-signals__container::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.trust-signals__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
+    flex-shrink: 0;
+}
+
+.trust-signals__item i {
+    font-size: 1.1rem;
+    color: #6c757d;
+}
+
+@media (min-width: 992px) {
+    .trust-signals__container {
+        justify-content: space-around;
+        overflow-x: visible;
+        padding: 0;
+        margin: 0;
+    }
+}
+
+/* ===========================
+   Social Proof / Reviews
+   =========================== */
+.social-proof {
+    border-top: 1px solid #e9ecef;
+    padding-top: 40px;
+}
+
+.social-proof__summary .stars {
+    font-size: 1.5rem;
+}
+
+.reviews-swiper {
+    padding-bottom: 40px; /* Espacio para paginación */
+}
+
+.review-card {
+    background-color: #f8f9fa;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.review-card__text {
+    font-style: italic;
+    color: #495057;
+    margin-bottom: 1rem;
+    /* Limitar a 5 líneas de texto */
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
+.review-card__author {
+    font-weight: bold;
+    text-align: right;
+}
