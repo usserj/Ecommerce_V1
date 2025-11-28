@@ -24,7 +24,7 @@ html {
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
     padding: 0;
     line-height: 1.6;
@@ -54,64 +54,9 @@ body {
 }
 
 /* ===========================
-   NAVEGACIÓN MOBILE
+   ELIMINADO: Navegación ahora manejada por main-header en core-layout.css
+   Los estilos .navbar-brand están en Bootstrap y son compatibles
    =========================== */
-
-.navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    padding: 10px 0;
-}
-
-.navbar-brand {
-    font-size: 1.25rem;
-    font-weight: bold;
-}
-
-.navbar-menu {
-    display: none; /* Oculto por defecto en móvil */
-}
-
-.navbar-menu.active {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    background: #fff;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    padding: 15px;
-}
-
-.navbar-toggle {
-    display: block;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    padding: 5px;
-}
-
-.nav-link {
-    display: block;
-    padding: 12px 0;
-    color: #333;
-    text-decoration: none;
-    border-bottom: 1px solid #eee;
-    font-size: 1rem;
-}
-
-.nav-link:last-child {
-    border-bottom: none;
-}
-
-.nav-link:active {
-    background: #f5f5f5;
-}
 
 /* ===========================
    BOTONES OPTIMIZADOS PARA TÁCTIL
@@ -136,7 +81,7 @@ body {
 }
 
 .btn-primary {
-    background: #007bff;
+    background: #0d6efd;
     color: #fff;
 }
 
@@ -197,7 +142,7 @@ body {
 .product-price {
     font-size: 1.1rem;
     font-weight: bold;
-    color: #007bff;
+    color: #0d6efd;
     margin: 8px 0;
 }
 
@@ -232,8 +177,8 @@ body {
 
 .form-control:focus {
     outline: none;
-    border-color: #007bff;
-    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.1);
 }
 
 select.form-control {
@@ -350,7 +295,7 @@ img {
     right: 5px;
     top: 50%;
     transform: translateY(-50%);
-    background: #007bff;
+    background: #0d6efd;
     border: none;
     border-radius: 50%;
     width: 40px;
@@ -391,7 +336,7 @@ img {
 }
 
 .tab-item.active {
-    background: #007bff;
+    background: #0d6efd;
     color: #fff;
 }
 
@@ -404,7 +349,7 @@ img {
     width: 40px;
     height: 40px;
     border: 4px solid #f3f3f3;
-    border-top: 4px solid #007bff;
+    border-top: 4px solid #0d6efd;
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -639,7 +584,7 @@ img {
 
 /* Focus visible para teclado */
 *:focus-visible {
-    outline: 3px solid #007bff;
+    outline: 3px solid #0d6efd;
     outline-offset: 2px;
 }
 
@@ -648,7 +593,7 @@ img {
     position: absolute;
     top: -40px;
     left: 0;
-    background: #007bff;
+    background: #0d6efd;
     color: white;
     padding: 8px;
     text-decoration: none;
@@ -881,59 +826,5 @@ img {
 }
 
 /* ===========================
-   Bottom Navigation
+   ELIMINADO: Bottom Navigation ahora está en core-layout.css
    =========================== */
-
-/* Add padding to body to prevent content from being hidden by the nav bar */
-body {
-    padding-bottom: 70px; /* Height of the bottom nav */
-}
-
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 70px;
-    background-color: #ffffff;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-    z-index: 1000;
-}
-
-.bottom-nav__link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #6c757d; /* Gris secundario */
-    flex-grow: 1;
-    height: 100%;
-}
-
-.bottom-nav__link i {
-    font-size: 1.5rem;
-    margin-bottom: 4px;
-}
-
-.bottom-nav__text {
-    font-size: 0.7rem;
-    font-weight: 500;
-}
-
-.bottom-nav__link.is-active {
-    color: #0d6efd; /* Color primario */
-}
-
-/* Hide on desktop */
-@media (min-width: 992px) {
-    .bottom-nav {
-        display: none;
-    }
-    body {
-        padding-bottom: 0; /* Remove padding on desktop */
-    }
-}

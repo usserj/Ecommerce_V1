@@ -1,111 +1,9 @@
-/* static/css/mobile-first.css */
-
-/* ===================================
- *  Mobile First Refactor Styles
- * =================================== */
-
-:root {
-    --nav-height-mobile: 64px;
-    --header-height-mobile: 56px;
-    --spacing-base: 8px;
-    --touch-target-min: 48px; /* Touch target prioritario */
-}
-
-/* 1. Base Body Adjustment for Bottom Nav */
-body {
-    padding-bottom: var(--nav-height-mobile);
-}
-
-/* 2. Bottom Navigation Bar */
-.bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: var(--nav-height-mobile);
-    background-color: #ffffff;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.08);
-    z-index: 1030; /* Justo debajo de los modals de Bootstrap */
-}
-
-.bottom-nav__link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    color: #6c757d; /* Gris secundario */
-    flex-grow: 1;
-    height: 100%;
-    min-width: var(--touch-target-min);
-    min-height: var(--touch-target-min);
-}
-
-.bottom-nav__link i {
-    font-size: 1.5rem; /* ~24px */
-    margin-bottom: 4px;
-}
-
-.bottom-nav__text {
-    font-size: 0.7rem; /* ~11px */
-    font-weight: 500;
-}
-
-.bottom-nav__link.is-active {
-    color: var(--bs-primary, #0d6efd);
-}
-
-/* 3. Hide on Desktop */
-@media (min-width: 992px) {
-    .bottom-nav {
-        display: none;
-    }
-
-    body {
-        padding-bottom: 0;
-    }
-}
-
-/* ===========================
-   Announcement Bar
-   =========================== */
-
-.announcement-bar {
-    background-color: var(--bs-dark, #212529);
-    color: #fff;
-    padding: var(--spacing-base, 8px) 0;
-    font-size: 0.8rem;
-    position: sticky;
-    top: 0;
-    z-index: 1031; /* Por encima del header */
-    transition: transform 0.3s ease-out;
-}
-
-.announcement-bar.is-hidden {
-    transform: translateY(-100%);
-    position: absolute;
-}
-
-.announcement-bar__close {
-    position: absolute;
-    right: 16px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    color: #fff;
-    font-size: 1.5rem;
-    line-height: 1;
-    opacity: 0.7;
-    padding: 0.25rem 0.5rem;
-}
-
-.announcement-bar__close:hover {
-    opacity: 1;
-}
+/**
+ * MOBILE-FIRST COMPONENTS
+ * ========================
+ * Este archivo contiene SOLO componentes específicos de la aplicación
+ * Layout general está en core-layout.css
+ */
 
 /* ===========================
    Trust Signals
@@ -195,3 +93,243 @@ body {
     font-weight: bold;
     text-align: right;
 }
+
+/* ===========================
+   Hero Carousel / Swiper
+   =========================== */
+.hero-carousel {
+    width: 100%;
+    height: auto;
+}
+
+.hero-carousel .swiper-slide img {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .hero-carousel .swiper-slide img {
+        max-height: 250px;
+    }
+}
+
+/* ===========================
+   Categories Scroll (Homepage)
+   =========================== */
+.categories-scroll-container {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 12px 16px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.categories-scroll-container::-webkit-scrollbar {
+    display: none;
+}
+
+.category-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 70px;
+    text-align: center;
+}
+
+.category-item__circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid #e9ecef;
+    transition: all 0.2s ease;
+}
+
+.category-item__circle:active {
+    transform: scale(0.95);
+}
+
+.category-item__circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.category-item__label {
+    font-size: 0.75rem;
+    color: #495057;
+    font-weight: 500;
+}
+
+/* ===========================
+   Product Grid (Shop)
+   =========================== */
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+
+@media (min-width: 768px) {
+    .shop-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (min-width: 992px) {
+    .shop-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .shop-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+/* ===========================
+   Product Card (BEM)
+   =========================== */
+.product-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+}
+
+.product-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    transform: translateY(-4px);
+}
+
+.product-card__image-container {
+    position: relative;
+    width: 100%;
+    padding-top: 133%; /* Aspect ratio 3:4 */
+    overflow: hidden;
+    background-color: #f8f9fa;
+}
+
+.product-card__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card__image {
+    transform: scale(1.05);
+}
+
+.product-card__discount-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #dc3545;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 4px;
+    z-index: 10;
+}
+
+.product-card__wishlist-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 10;
+}
+
+.product-card__wishlist-btn:hover,
+.product-card__wishlist-btn:active {
+    background-color: #dc3545;
+    color: #ffffff;
+}
+
+.product-card__body {
+    padding: 12px;
+}
+
+.product-card__title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #212529;
+}
+
+.product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+    color: #6c757d;
+}
+
+.product-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #212529;
+}
+
+.product-card__price .old-price {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #6c757d;
+    text-decoration: line-through;
+}
+
+/* ===========================
+   Cart Page - Cart Item
+   =========================== */
+.cart-item__image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item__quantity {
+    width: 120px;
+}
+
+/* FIN DE COMPONENTES - Sticky checkout y bottom-nav ahora en core-layout.css */
